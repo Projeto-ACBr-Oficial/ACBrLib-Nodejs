@@ -7,6 +7,13 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 > As entradas refletem o **diff líquido publicado** entre versões — não commits intermediários revertidos ou não publicados.
 
+## [1.0.4] - 2026-12-18
+
+### Build
+
+- `typedoc` atualizado de `^0.26.7` para `^0.28.20` e `typedoc-plugin-rename-defaults` de `^0.7.1` para `^0.7.3`, versão compatível com o typedoc 0.28
+- Script `local-release` adicionado (`npm run build && npx yalc publish`)
+
 ## [1.0.3] - 2026-06-18
 
 ### Documentação
