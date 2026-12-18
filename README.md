@@ -38,7 +38,7 @@ Cada pacote possui documentação própria com instalação, uso e exemplos.
 | `@projetoacbr/acbrlib-cte-node` | 1.0.4 | Conhecimento de Transporte Eletrônico (CTe) | [README](acbrlib-cte-node/README.md) |
 | `@projetoacbr/acbrlib-nfse-node` | 1.0.13 | Nota Fiscal de Serviço Eletrônica (NFSe) | [README](acbrlib-nfse-node/README.md) |
 | `@projetoacbr/acbrlib-cep-node` | 1.0.9 | Consulta de CEP | [README](acbrlib-cep-node/README.md) |
-| `@projetoacbr/acbrlib-reinf-node` | 1.0.7 | Escrituração Fiscal Digital de Retenções (REINF) | [README](acbrlib-reinf-node/README.md) |
+| `@projetoacbr/acbrlib-reinf-node` | 1.0.8 | Escrituração Fiscal Digital de Retenções (REINF) | [README](acbrlib-reinf-node/README.md) |
 | `@projetoacbr/acbrlib-pixcd-node` | 1.0.3 | Pagamentos PIX | [README](acbrlib-pixcd-node/README.md) |
 
 ## 🚀 Instalação
