@@ -12,6 +12,7 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 ### Build
 
 - Script `local-release` adicionado (`npm run build && npx yalc publish`)
+- Campo `repository` adicionado ao `package.json`, apontando para o repositório no GitHub; necessário para publicar com trusted publishing (OIDC) e provenance
 
 ## [1.0.12] - 2026-06-18
 

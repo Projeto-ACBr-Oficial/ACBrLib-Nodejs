@@ -7,11 +7,12 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 > As entradas refletem o **diff líquido publicado** entre versões — não commits intermediários revertidos ou não publicados.
 
-## [1.0.7] - 2026-12-18
+## [1.0.8] - 2026-12-18
 
 ### Build
 
 - Script `local-release` adicionado (`npm run build && npx yalc publish`)
+- Campo `repository` adicionado ao `package.json`, apontando para o repositório no GitHub; necessário para publicar com trusted publishing (OIDC) e provenance
 
 ## [1.0.6] - 2026-06-18
 
