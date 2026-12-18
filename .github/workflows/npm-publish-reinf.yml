@@ -7,6 +7,10 @@ on:
       - completed
   workflow_dispatch:
 
+permissions:
+  id-token: write # obrigatório para o trusted publishing (OIDC) do npm
+  contents: read
+
 jobs:
   build-and-publish:
     runs-on: ubuntu-latest
@@ -14,8 +18,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org/
+
+      - name: Atualiza o npm (trusted publishing exige npm >= 11.5.1)
+        run: npm install -g npm@latest
 
       - name: Install acbrlib-base-node
         run: |
@@ -31,8 +38,4 @@ jobs:
       - name: Publish acbrlib-reinf-node
         working-directory: acbrlib-reinf-node
         run: |
-          npm version patch
           npm publish --access public
-
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
