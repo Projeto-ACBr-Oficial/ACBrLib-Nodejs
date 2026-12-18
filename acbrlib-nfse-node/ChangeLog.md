@@ -7,6 +7,12 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 > As entradas refletem o **diff líquido publicado** entre versões — não commits intermediários revertidos ou não publicados.
 
+## [1.0.14] - 2026-12-18
+
+### Build
+
+- Publicação passa a ser feita pelo GitHub Actions com trusted publishing (OIDC) do npm, sem token de acesso e com provenance
+
 ## [1.0.13] - 2026-12-18
 
 ### Build

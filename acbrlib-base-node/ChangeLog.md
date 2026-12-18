@@ -5,6 +5,12 @@ Todas as mudanças notáveis neste pacote são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.13] - 2026-12-18
+
+### Build
+
+- Publicação passa a ser feita pelo GitHub Actions com trusted publishing (OIDC) do npm, sem token de acesso e com provenance
+
 ## [1.0.12] - 2026-06-18
 
 ### Documentação
