@@ -1,6 +1,6 @@
 {
   "name": "@projetoacbr/acbrlib-reinf-node",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -11,6 +11,11 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "npx tsc",
     "local-release": "npm run build && npx yalc publish"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Projeto-ACBr-Oficial/ACBrLib-Nodejs.git",
+    "directory": "acbrlib-reinf-node"
   },
   "author": "",
   "license": "LGPL-2.1",

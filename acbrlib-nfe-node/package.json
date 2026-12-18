@@ -15,6 +15,11 @@
     "build": "npx tsc",
     "local-release": "npm run build && npx yalc publish"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Projeto-ACBr-Oficial/ACBrLib-Nodejs.git",
+    "directory": "acbrlib-nfe-node"
+  },
   "author": "",
   "license": "LGPL-2.1",
   "dependencies": {
