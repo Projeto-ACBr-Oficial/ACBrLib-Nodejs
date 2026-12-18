@@ -7,6 +7,12 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 > As entradas refletem o **diff líquido publicado** entre versões — não commits intermediários revertidos ou não publicados.
 
+## [Não publicado]
+
+### Correções
+
+- `MDFE_DistribuicaoDFePorUltNSU`, `MDFE_DistribuicaoDFePorNSU` e `MDFE_DistribuicaoDFePorChave` declaradas no bridge sem o `AcUFAutor`, como na ACBrLibMDFe. O argumento a mais deslocava os parâmetros e encerrava o processo com falha de segmentação. `distribuicaoDFePorUltNSU`, `distribuicaoDFePorNSU` e `distribuicaoDFePorChave` mantêm a assinatura e ignoram o `ufAutor`
+
 ## [1.0.10] - 2026-06-18
 
 ### Documentação

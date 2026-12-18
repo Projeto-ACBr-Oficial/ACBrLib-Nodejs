@@ -191,14 +191,16 @@ class ACBrLibMDFeMT extends ACBrLibDFeMT  {
     protected LIB_SalvarEventoPDF(handle: any, eArquivoXmlDocumento: string, eArquivoXmlEvento: string, buffer: Buffer, refTamanho: any): number {
         return this.getAcbrlib().MDFE_SalvarEventoPDF(handle, eArquivoXmlDocumento, eArquivoXmlEvento, buffer, refTamanho)
     }
-    protected LIB_DistribuicaoDFePorUltNSU(handle: any, ufAutor: number, eCNPJCPF: string, eultNSU: string, buffer: any, refTamanho: any): number {
-        return this.getAcbrlib().MDFE_DistribuicaoDFePorUltNSU(handle, ufAutor, eCNPJCPF, eultNSU, buffer, refTamanho)
+    // A ACBrLibMDFe não recebe a UF nas funções de distribuição (diferente da NFe e do CTe).
+    // O parâmetro continua na assinatura por causa do contrato de ACBrLibDFeMT, mas não é repassado.
+    protected LIB_DistribuicaoDFePorUltNSU(handle: any, _ufAutor: number, eCNPJCPF: string, eultNSU: string, buffer: any, refTamanho: any): number {
+        return this.getAcbrlib().MDFE_DistribuicaoDFePorUltNSU(handle, eCNPJCPF, eultNSU, buffer, refTamanho)
     }
-    protected LIB_DistribuicaoDFePorNSU(handle: any, ufAutor: number, eCNPJCPF: string, eNSU: string, buffer: any, refTamanho: any): number {
-        return this.getAcbrlib().MDFE_DistribuicaoDFePorNSU(handle, ufAutor, eCNPJCPF, eNSU, buffer, refTamanho)
+    protected LIB_DistribuicaoDFePorNSU(handle: any, _ufAutor: number, eCNPJCPF: string, eNSU: string, buffer: any, refTamanho: any): number {
+        return this.getAcbrlib().MDFE_DistribuicaoDFePorNSU(handle, eCNPJCPF, eNSU, buffer, refTamanho)
     }
-    protected LIB_DistribuicaoDFePorChave(handle: any, ufAutor: number, eCNPJCPF: string, eChave: string, buffer: any, refTamanho: any): number {
-        return this.getAcbrlib().MDFE_DistribuicaoDFePorChave(handle, ufAutor, eCNPJCPF, eChave, buffer, refTamanho)
+    protected LIB_DistribuicaoDFePorChave(handle: any, _ufAutor: number, eCNPJCPF: string, eChave: string, buffer: any, refTamanho: any): number {
+        return this.getAcbrlib().MDFE_DistribuicaoDFePorChave(handle, eCNPJCPF, eChave, buffer, refTamanho)
     }
     protected LIB_GetPath(handle: any, tipo: number, buffer: Buffer, refTamanho: any): number {
         return this.getAcbrlib().MDFE_GetPath(handle, tipo, buffer, refTamanho)
