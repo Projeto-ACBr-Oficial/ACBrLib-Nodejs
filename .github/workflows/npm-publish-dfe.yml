@@ -2,8 +2,7 @@ name: NPM-Publisher-DFE
 
 on:
   workflow_run:
-    workflows: ["NPM-Publisher-Base"]  
-
+    workflows: ["NPM-Publisher-Base"]
     types:
       - completed
   workflow_dispatch:
@@ -16,8 +15,8 @@ jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org/
@@ -26,9 +25,8 @@ jobs:
         run: npm install -g npm@latest
 
       - name: Install acbrlib-base-node
-        run: |
-          npm install @projetoacbr/acbrlib-base-node
-      
+        run: npm install @projetoacbr/acbrlib-base-node
+
       - name: Build acbrlib-dfe-node
         working-directory: acbrlib-dfe-node
         run: |
@@ -37,5 +35,4 @@ jobs:
 
       - name: Publish acbrlib-dfe-node
         working-directory: acbrlib-dfe-node
-        run: |
-          npm publish --access public
+        run: npm publish --access public

@@ -11,8 +11,8 @@ jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org/
@@ -20,15 +20,12 @@ jobs:
       - name: Atualiza o npm (trusted publishing exige npm >= 11.5.1)
         run: npm install -g npm@latest
 
-      - run: npm install -g typescript
-
       - name: Build acbrlib-base-node
         working-directory: acbrlib-base-node
         run: |
           npm install
           npm run build
-          
+
       - name: Publish acbrlib-base-node
         working-directory: acbrlib-base-node
-        run: |
-          npm publish --access public
+        run: npm publish --access public
