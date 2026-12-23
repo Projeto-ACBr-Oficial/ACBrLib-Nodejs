@@ -1,6 +1,6 @@
 {
   "name": "@projetoacbr/acbrlib-mdfe-node",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "classe de alto nivel para carregar a  acbrlibmdfe",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -10,7 +10,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "node .",
-    "build-docs": "typedoc --exclude \"**/_*\" --excludeNotDocumented  --out docs src src/MT --plugin typedoc-plugin-rename-defaults ",
+    "//build-docs": "typedoc --exclude \"**/_*\" --excludeNotDocumented  --out docs src src/MT --plugin typedoc-plugin-rename-defaults ",
     "build": "npx tsc",
     "local-release": "npm run build && npx yalc publish"
   },
@@ -22,13 +22,11 @@
   "author": "",
   "license": "LGPL-2.1",
   "dependencies": {
-    "@projetoacbr/acbrlib-dfe-node": "^1.0.11",
+    "@projetoacbr/acbrlib-dfe-node": "^1.0.13",
     "koffi": "^2.12.0"
   },
   "devDependencies": {
     "@types/node": "^22.5.4",
-    "typedoc": "^0.28.20",
-    "typedoc-plugin-rename-defaults": "^0.7.3",
     "typescript": "^5.5.4"
   }
 }

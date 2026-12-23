@@ -20,8 +20,8 @@ import { ACBrLibExecutandoMetodoError } from '@projetoacbr/acbrlib-base-node/dis
  * Esta classe permite que programadores de javascript/typescript usem a ACBrLibMDFe sem grandes preocupações.
  */
 
-class ACBrLibMDFeMT extends ACBrLibDFeMT  {
-    
+class ACBrLibMDFeMT extends ACBrLibDFeMT {
+
     /**
      * 
      * @param libraryPath é o caminho da biblioteca ACBrLibMDFe (*.so ou *.dll)
@@ -47,13 +47,40 @@ class ACBrLibMDFeMT extends ACBrLibDFeMT  {
      * @param sincrono - Se true envia de forma síncrona
      * @returns String contendo o resultado do envio
      */
-    public enviar(lote: number, imprimir: boolean, sincrono: boolean):string  {
-        using acbrBuffer : ACBrBuffer = new ACBrBuffer(TAMANHO_PADRAO)
+    public enviar(lote: number, imprimir: boolean, sincrono: boolean): string {
+        using acbrBuffer: ACBrBuffer = new ACBrBuffer(TAMANHO_PADRAO)
         let status = this.getAcbrlib().MDFE_Enviar(this.getHandle(), lote, imprimir, sincrono, acbrBuffer.getBuffer(), acbrBuffer.getRefTamanhoBuffer())
         this._checkResult(status)
         return this._processaResult(acbrBuffer)
     }
 
+    /**
+     * Método usado para encerrar o MDFe
+     * @param eChaveOuMDFe Chave do MDFE a ser encerrado (também pode ser informado o path do XML do MDFe).
+     * @param eDtEnc Data de Encerramento no formato "dd/MM/yyyy".
+     * @param cMunicipioDescarga Código do Município de Descarregamento do MDFe.                                                                                                                                                                                                                          
+     * @param nCNPJ Passar esse parâmetro caso queira  o CNPJ da empresa quando o encerramento for por evento. 
+     * @param nProtocolo Número do Protocolo de Autorização do MDFe para encerramento (Obrigatório informar caso o MDFe a ser encerrado seja muito antigo, pois nestes casos a SEFAZ não permite a consulta do número de Protocolo ). 
+     * @returns dados do encerramento do MDFe
+     */
+    public encerrarMDFe(eChaveOuMDFe: string, eDtEnc: string, cMunicipioDescarga: string, nCNPJ: string, nProtocolo: string): string {
+        using acbrBuffer: ACBrBuffer = new ACBrBuffer(TAMANHO_PADRAO)
+        let status = this.getAcbrlib().MDFE_EncerrarMDFe(this.getHandle(), eChaveOuMDFe, eDtEnc, cMunicipioDescarga, nCNPJ, nProtocolo, acbrBuffer.getBuffer(), acbrBuffer.getRefTamanhoBuffer())
+        this._checkResult(status)
+        return this._processaResult(acbrBuffer)
+    }
+
+    /**
+     * Consulta os MDF-e não encerrados
+     * @param nCNPJ CNPJ do emitente.
+     * @returns uma string com os MDF-e não encerrados
+     */
+    public consultaMDFeNaoEncerrados(nCNPJ: string): string {
+        using acbrBuffer: ACBrBuffer = new ACBrBuffer(TAMANHO_PADRAO)
+        let status = this.getAcbrlib().MDFE_ConsultaMDFeNaoEnc(this.getHandle(), nCNPJ, acbrBuffer.getBuffer(), acbrBuffer.getRefTamanhoBuffer())
+        this._checkResult(status)
+        return this._processaResult(acbrBuffer)
+    }
 
 
     // ===== IMPLEMENTAÇÃO DOS MÉTODOS ABSTRATOS BASE =====
@@ -205,10 +232,6 @@ class ACBrLibMDFeMT extends ACBrLibDFeMT  {
     protected LIB_GetPath(handle: any, tipo: number, buffer: Buffer, refTamanho: any): number {
         return this.getAcbrlib().MDFE_GetPath(handle, tipo, buffer, refTamanho)
     }
-
-     
-
-
 
 }
 

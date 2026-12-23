@@ -47,6 +47,10 @@ export interface TypeACBrMDFeMT {
     MDFE_Cancelar: (handle: any, eChave: string, eJustificativa: string, eCNPJ: string, ALote: number, sResposta: Buffer, esTamanho: any) => number;
     MDFE_EnviarEvento: (handle: any, idLote: number, sResposta: Buffer, esTamanho: any) => number;
 
+    MDFE_EncerrarMDFe: (handle: any, eChaveOuMDFe: string, eDtEnc: string, cMunicipioDescarga: string, nCNPJ: string, nProtocolo: string, sResposta: Buffer, esTamanho: any) => number;
+
+    MDFE_ConsultaMDFeNaoEnc: (handle: any, nCNPJ: string, sResposta: Buffer, esTamanho: any) => number;
+
     MDFE_DistribuicaoDFePorUltNSU: (handle: any, eCNPJCPF: string, eultNSU: string, sResposta: Buffer, esTamanho: any) => number
     MDFE_DistribuicaoDFePorNSU: (handle: any, eCNPJCPF: string, eNSU: string, sResposta: Buffer, esTamanho: any) => number;
     MDFE_DistribuicaoDFePorChave: (handle: any, eCNPJCPF: string, eChave: string, sResposta: Buffer, esTamanho: any) => number;
@@ -59,7 +63,7 @@ export interface TypeACBrMDFeMT {
     MDFE_ImprimirEvento: (handle: any, eArquivoXmlNFe: string, eArquivoXmlEvento: string) => number;
     MDFE_ImprimirEventoPDF: (handle: any, eArquivoXmlNFe: string, eArquivoXmlEvento: string) => number;
 
-    MDFE_SalvarEventoPDF: (handle: any, eArquivoXmlNFe: string, eArquivoXmlEvento : string, buffer: Buffer, refTamanho: any) => number;
+    MDFE_SalvarEventoPDF: (handle: any, eArquivoXmlNFe: string, eArquivoXmlEvento: string, buffer: Buffer, refTamanho: any) => number;
 }
 
 export default class ACBrLibMDFeBridgeMT {
@@ -108,12 +112,16 @@ export default class ACBrLibMDFeBridgeMT {
             MDFE_Enviar: acbrmdfe.func('MDFE_Enviar', 'int', ['void *', 'int', 'bool', 'bool', 'char*', 'int*']),
             MDFE_Cancelar: acbrmdfe.func('MDFE_Cancelar', 'int', ['void *', 'string', 'string', 'string', 'int', 'char*', 'int*']),
             MDFE_EnviarEvento: acbrmdfe.func('MDFE_EnviarEvento', 'int', ['void *', 'int', 'char*', 'int*']),
+            MDFE_EncerrarMDFe: acbrmdfe.func('MDFE_EncerrarMDFe', 'int', ['void *', 'string', 'string', 'string', 'string', 'string', 'char *', 'int *']),
+        
+            MDFE_ConsultaMDFeNaoEnc: acbrmdfe.func('MDFE_ConsultaMDFeNaoEnc', 'int', ['void *', 'string', 'char *', ' int *']),
 
             MDFE_DistribuicaoDFePorUltNSU: acbrmdfe.func('MDFE_DistribuicaoDFePorUltNSU', 'int', ['void *', 'string', 'string', 'char*', 'int*']),
             MDFE_DistribuicaoDFePorNSU: acbrmdfe.func('MDFE_DistribuicaoDFePorNSU', 'int', ['void *', 'string', 'string', 'char*', 'int*']),
             MDFE_DistribuicaoDFePorChave: acbrmdfe.func('MDFE_DistribuicaoDFePorChave', 'int', ['void *', 'string', 'string', 'char*', 'int*']),
             MDFE_EnviarEmail: acbrmdfe.func('MDFE_EnviarEmail', 'int', ['void *', 'string', 'string', 'bool', 'string', 'string', 'string', 'string']),
             MDFE_EnviarEmailEvento: acbrmdfe.func('MDFE_EnviarEmailEvento', 'int', ['void *', 'string', 'string', 'string', 'bool', 'string', 'string', 'string', 'string']),
+
 
             MDFE_Imprimir: acbrmdfe.func('MDFE_Imprimir', 'int', ['void *', 'string', 'int', 'string', 'string', 'string', 'string', 'string']),
             MDFE_ImprimirPDF: acbrmdfe.func('MDFE_ImprimirPDF', 'int', ['void *']),

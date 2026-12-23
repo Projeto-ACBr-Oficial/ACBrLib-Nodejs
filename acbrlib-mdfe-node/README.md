@@ -1,7 +1,7 @@
 # @projetoacbr/acbrlib-mdfe-node
 
 [![License: LGPL-2.1](https://img.shields.io/badge/License-LGPL--2.1-green.svg)](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)
-[![Version](https://img.shields.io/badge/version-1.0.12-blue.svg)](https://www.npmjs.com/package/@projetoacbr/acbrlib-mdfe-node)
+[![Version](https://img.shields.io/badge/version-1.0.13-blue.svg)](https://www.npmjs.com/package/@projetoacbr/acbrlib-mdfe-node)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5.4-blue.svg)](https://www.typescriptlang.org/)
 
 ## 📋 Descrição
@@ -85,7 +85,7 @@ acbrMDFe.validar();
 acbrMDFe.assinar();
 
 // Enviar
-const resposta = acbrMDFe.enviar(1, false, true, false);
+const resposta = acbrMDFe.enviar(1, false, true);
 ```
 
 ## 🔧 Funcionalidades
@@ -101,16 +101,20 @@ const resposta = acbrMDFe.enviar(1, false, true, false);
 ### Métodos Específicos do MDFe
 
 - **Emissão e Envio**
-  - `enviar(lote, imprimir, sincrono, zipado)`
+  - `enviar(lote, imprimir, sincrono)`
   - `enviarEvento(idLote)`
 
 - **Cancelamento**
   - `cancelar(chave, justificativa, CNPJ, lote)`
 
+- **Encerramento**
+  - `encerrarMDFe(chaveOuMDFe, dtEnc, municipioDescarga, CNPJ, protocolo)`: `dtEnc` no formato `dd/MM/yyyy`; `municipioDescarga` é o código do município
+
 - **Consultas**
   - `statusServico()`
   - `consultar(chaveOuDocumento, extrairEventos)`
   - `consultarRecibo(recibo)`
+  - `consultaMDFeNaoEncerrados(CNPJ)`
 
 - **Distribuição DFe**
   - `distribuicaoDFePorUltNSU(ufAutor, cnpjCpf, ultNSU)`
@@ -154,5 +158,5 @@ LGPL-2.1 License - veja o arquivo [LICENSE](../LICENSE) para detalhes.
 ---
 
 **ACBrLib MDFe Node** - Interface Node.js para ACBrLibMDFe  
-**Versão**: 1.0.12  
+**Versão**: 1.0.13  
 **Desenvolvido por**: [Projeto ACBr](https://www.projetoacbr.com.br/)
