@@ -5,7 +5,21 @@ Todas as mudanças notáveis neste pacote são documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-> As entradas refletem o **diff líquido publicado** entre versões — não commits intermediários revertidos ou não publicados.
+## [1.0.13] - 2026-12-23
+
+### Novidades
+
+- Método público `encerrarMDFe(eChaveOuMDFe: string, eDtEnc: string, cMunicipioDescarga: string, nCNPJ: string, nProtocolo: string): string` adicionado, encapsulando `MDFE_EncerrarMDFe`
+- Método público `consultaMDFeNaoEncerrados(nCNPJ: string): string` adicionado, encapsulando `MDFE_ConsultaMDFeNaoEnc`
+
+### Documentação
+
+- `README.md` corrigido: `enviar` sem o parâmetro `zipado`, removido na `1.0.8`; `encerrarMDFe` e `consultaMDFeNaoEncerrados` incluídos na lista de métodos
+
+### Build
+
+- Dependência `@projetoacbr/acbrlib-dfe-node` atualizada de `^1.0.11` para `^1.0.13`
+- `typedoc` e `typedoc-plugin-rename-defaults` removidos das `devDependencies`; script `build-docs`, que dependia deles, desativado
 
 ## [1.0.12] - 2026-12-18
 
